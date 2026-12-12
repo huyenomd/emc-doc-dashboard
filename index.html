@@ -186,6 +186,15 @@ td.na{ color:var(--mute); font-style:italic; }
 .chip{font-family:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--ground);color:var(--mute);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-drill]{cursor:pointer}
+.kpi[data-drill]{transition:border-color .15s,box-shadow .15s}
+.kpi[data-drill]:hover{border-color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.smul .mrow[data-drill]:hover .mn,.smul .hd[data-drill]:hover s,.smul .eolnote[data-drill]:hover{color:var(--ink);text-decoration:underline}
+.smul .mrow[data-drill]:hover .mtrack{outline:1px solid var(--ink)}
+.smleg [data-drill]:hover b{text-decoration:underline}
+.action-item[data-q]{cursor:pointer}.action-item[data-q]:hover .who{text-decoration:underline}
+[data-drill]:focus-visible,.action-item[data-q]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tcount{font-size:12px;color:var(--mute);font-weight:500;margin-left:8px}
 
 .table-scroll{overflow-x:auto;border-radius:8px;border:1px solid var(--panel-line)}
 table{border-collapse:collapse;width:100%;min-width:1040px;font-size:13px}
@@ -352,7 +361,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
         <button type="button" data-setlang="vi" aria-pressed="true" title="Tiếng Việt">VI</button>
         <button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button>
       </div><br>
-      <span class="l-vi">Cập nhật đến</span><span class="l-en">Updated</span> <strong>21/10/2026</strong><br>
+      <span class="l-vi">Cập nhật đến</span><span class="l-en">Updated</span> <strong>12/12/2026</strong><br>
       <span id="metaCount"></span>
     </div>
   </div>
@@ -373,7 +382,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
     <div class="card">
       <h2><span class="l-vi">Tình trạng hiệu lực EMC</span><span class="l-en">EMC validity status</span></h2>
       <div class="cap"><span class="l-vi">Tách theo dòng sản phẩm — bốn thanh mỗi ô theo thứ tự: còn hiệu lực / sắp hết hạn ≤90 ngày / đã hết hạn / chưa trích xuất được hạn</span><span class="l-en">By product line — four bars per panel, in order: valid / expiring within 90 days / expired / expiry date not extracted</span></div>
-      <div class="smul" id="emcbars" role="img"
+      <div class="smul" id="emcbars" role="group"
            data-aria-vi="Biểu đồ trạng thái hiệu lực EMC tách theo dòng sản phẩm"
            data-aria-en="EMC validity status by product line"
            aria-label="Biểu đồ trạng thái hiệu lực EMC tách theo dòng sản phẩm"></div>
@@ -390,7 +399,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
 
   <div class="table-card">
     <div class="table-head">
-      <h2><span class="l-vi">Danh sách chi tiết</span><span class="l-en">Detailed list</span></h2>
+      <h2><span class="l-vi">Danh sách chi tiết</span><span class="l-en">Detailed list</span><span class="tcount" id="tcount"></span></h2>
       <div class="controls">
         <input type="search" id="q"
                data-ph-vi="Tìm model, số GCN, mã văn bản…" data-ph-en="Search model, certificate no., reference no.…"
@@ -402,6 +411,9 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
         <button class="chip" data-filter="expired" aria-pressed="false"><span class="l-vi">Hết hạn</span><span class="l-en">Expired</span></button>
         <button class="chip" data-filter="not_filed" aria-pressed="false"><span class="l-vi">Chưa có CBHQ</span><span class="l-en">No DoC yet</span></button>
         <button class="chip" data-filter="signed" aria-pressed="false"><span class="l-vi">Đã ký, chưa công bố</span><span class="l-en">Signed, not published</span></button>
+        <button class="chip" data-filter="published" aria-pressed="false"><span class="l-vi">Đã công bố</span><span class="l-en">Published</span></button>
+        <button class="chip" data-filter="attention" aria-pressed="false"><span class="l-vi">Cần theo dõi</span><span class="l-en">Needs follow-up</span></button>
+        <button class="chip" data-filter="eol" aria-pressed="false"><span class="l-vi">EOL</span><span class="l-en">EOL</span></button>
       </div>
     </div>
     <div class="table-scroll">
@@ -449,7 +461,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
       <div class="fblock">
         <h3>Nguồn dữ liệu theo dòng sản phẩm</h3>
         <div class="fline"><b>REF</b><span>57 Thông báo ghi nhận CBHQ (công bố 11–14/09/2026); số giấy EMC, trung tâm và ngày hiệu lực tra từ cổng NQI theo mã hồ sơ. Phần lớn do Phúc Gia cấp, 6 model dòng LB do QUACERT. B33BG và B33BGA đã chỉnh hạn về 02/07/2029 theo bản gia hạn của giấy PGC-QC09-L001-260620 (SCM xác nhận 16/09/2026) — cổng NQI vẫn ghi hạn cũ 02/09/2026. Chưa có ngày ký bản đăng ký.</span></div>
-        <div class="fline"><b>WM</b><span>18 Thông báo ghi nhận CBHQ (công bố 11/09/2026), EMC do Phúc Gia cấp, đối chiếu cổng NQI. Model T2310VBTN nằm trong folder VCC nhưng cổng NQI ghi nhận là máy giặt nên xếp vào WM.</span></div>
+        <div class="fline"><b>WM</b><span>18 Thông báo ghi nhận CBHQ (công bố 11/09/2026), EMC do Phúc Gia cấp, đối chiếu cổng NQI. Model T2310VBTN nằm trong folder VCC nhưng cổng NQI ghi nhận là máy giặt nên xếp vào WM.<br>Cập nhật 12/12/2026 (mail HS PM 30/11/2026): thêm FX1410N5WB — giấy EMC Phúc Gia PGC-QC09-L001-260928, hiệu lực 30/09/2026 – 10/07/2028; công bố hợp quy mã hồ sơ HQ20261002125303 (02/10/2026), đối chiếu cổng NQI (mã mới CBHQ-301026-11205).</span></div>
         <div class="fline"><b>MWO</b><span>3 model công bố 15/09/2026, chung giấy chứng nhận VIC/24.HQ/12.09.0220 của VietnamControl.</span></div>
         <div class="fline"><b>VCC</b><span>3 model máy hút bụi VK7317GHTP (B/R/S) chung giấy chứng nhận PGC-QC09-L001-250609.1 của Phúc Gia, công bố 15/09/2026.</span></div>
         <div class="fline"><b>RAC</b><span>Hồ sơ EMC (QUACERT / Quatest 1) và Bản đăng ký công bố hợp quy nội bộ; ngày công bố và mã văn bản ghi nhận xác nhận qua mã QR trên Thông báo, đối chiếu cổng NQI. Ba model IDH09M2, IDH12M2, IDH18M2 có hai mã văn bản ghi nhận do hồ sơ được nộp lại.</span></div>
@@ -458,7 +470,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
 
       <div class="fblock">
         <h3>Ghi chú kỹ thuật</h3>
-        <p>Ngày cấp và ngày hết hạn EMC của nhóm chưa có CBHQ được đọc trực tiếp từ bản scan giấy chứng nhận (16/09/2026): 63 model REF và 12 model CAC. Toàn bộ 446 model hiện đã có ngày hiệu lực EMC (giấy 1240-26-401 lấy hạn theo cổng NQI).</p>
+        <p>Ngày cấp và ngày hết hạn EMC của nhóm chưa có CBHQ được đọc trực tiếp từ bản scan giấy chứng nhận (16/09/2026): 63 model REF và 12 model CAC. Toàn bộ 447 model hiện đã có ngày hiệu lực EMC (giấy 1240-26-401 lấy hạn theo cổng NQI).</p>
         <p>Model status (NPI, NPI Oct'26, Renewal, EOL) — nhãn cạnh tên model, lấy từ cột Remark của file "26Y Vietnam Line-up EMC — VH updated 20261019" (PM ES CAC gửi). Model không có thông tin thì để trống; model đã đánh dấu EOL trước đó giữ nguyên. Gõ NPI, Renewal hoặc EOL vào ô tìm kiếm để lọc.</p>
         <p>Trạng thái EMC tính động theo ngày mở trang; ngưỡng "sắp hết hạn" là 90 ngày trước khi hết hiệu lực.</p>
         <p>Bản web này dùng phông hệ thống thay cho phông LG EI (phông LG EI có bản quyền riêng của LG Electronics, không đính kèm trong trang công khai) — bố cục và bảng màu vẫn theo LG BI Guidelines V5.2. Bảng màu trạng thái xanh/vàng/đỏ nằm ngoài bảng màu lõi LG, là lựa chọn riêng để đảm bảo tương phản và dễ nhận biết.</p>
@@ -484,7 +496,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
       <div class="fblock">
         <h3>Data sources by product line</h3>
         <div class="fline"><b>REF</b><span>57 DoC acknowledgement notices (published 11–14/09/2026); EMC certificate number, certification body and validity looked up on the NQI portal by filing code. Mostly issued by Phuc Gia; 6 LB-series models by QUACERT. B33BG and B33BGA expiry corrected to 02/07/2029 per the renewal of certificate PGC-QC09-L001-260620 (confirmed by SCM on 16/09/2026) — the NQI portal still shows the old expiry of 02/09/2026. Registration signing date not yet available.</span></div>
-        <div class="fline"><b>WM</b><span>18 DoC acknowledgement notices (published 11/09/2026); EMC issued by Phuc Gia, cross-checked against the NQI portal. Model T2310VBTN sits in the VCC folder, but the NQI portal records it as a washing machine, so it is listed under WM.</span></div>
+        <div class="fline"><b>WM</b><span>18 DoC acknowledgement notices (published 11/09/2026); EMC issued by Phuc Gia, cross-checked against the NQI portal. Model T2310VBTN sits in the VCC folder, but the NQI portal records it as a washing machine, so it is listed under WM.<br>Update 12/12/2026 (HS PM email, 30/11/2026): FX1410N5WB added — Phuc Gia EMC certificate PGC-QC09-L001-260928, valid 30/09/2026 – 10/07/2028; DoC filing HQ20261002125303 (02/10/2026), cross-checked on the NQI portal (new code CBHQ-301026-11205).</span></div>
         <div class="fline"><b>MWO</b><span>3 models published 15/09/2026, sharing certificate VIC/24.HQ/12.09.0220 issued by VietnamControl.</span></div>
         <div class="fline"><b>VCC</b><span>3 vacuum cleaner models VK7317GHTP (B/R/S) sharing certificate PGC-QC09-L001-250609.1 issued by Phuc Gia, published 15/09/2026.</span></div>
         <div class="fline"><b>RAC</b><span>EMC files (QUACERT / Quatest 1) and internal DoC registration forms; publication date and acknowledgement reference verified via the QR code on each notice and cross-checked against the NQI portal. Models IDH09M2, IDH12M2 and IDH18M2 each have two acknowledgement references because the files were resubmitted.</span></div>
@@ -493,7 +505,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
 
       <div class="fblock">
         <h3>Technical notes</h3>
-        <p>EMC issue and expiry dates for models without a DoC were read directly from the scanned certificates (16/09/2026): 63 REF models and 12 CAC models. All 446 models now have EMC validity dates (certificate 1240-26-401 dates taken from the NQI portal).</p>
+        <p>EMC issue and expiry dates for models without a DoC were read directly from the scanned certificates (16/09/2026): 63 REF models and 12 CAC models. All 447 models now have EMC validity dates (certificate 1240-26-401 dates taken from the NQI portal).</p>
         <p>Model status (NPI, NPI Oct'26, Renewal, EOL) — the tag next to each model name, taken from the Remark column of "26Y Vietnam Line-up EMC — VH updated 20261019" (sent by PM ES CAC). Blank where the file gives no status; models already marked EOL are kept as EOL. Type NPI, Renewal or EOL in the search box to filter.</p>
         <p>EMC status is calculated from the date the page is opened; "expiring" means within 90 days of expiry.</p>
         <p>This web version uses system fonts instead of LG EI (licensed to LG Electronics and not bundled in a public page) — layout and colours still follow the LG BI Guidelines V5.2. The green/amber/red status colours sit outside the LG core palette and were chosen for contrast and legibility.</p>
@@ -679,18 +691,18 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
     var attClass = attention > 0 ? (emc.expired + cbhq.not_filed > 0 ? 'crit' : 'warn') : 'ok';
 
     document.getElementById('kpis').innerHTML =
-      kpi('', rows.length, totalLabel, totalSub) +
-      kpi('ok', emc.valid, T('k_valid'), T('k_valid_sub', {a:emc.expiring, b:emc.expired})) +
-      kpi('', cbhq.published, T('k_pub'), T('k_pub_sub')) +
+      kpi('', rows.length, totalLabel, totalSub, 'all') +
+      kpi('ok', emc.valid, T('k_valid'), T('k_valid_sub', {a:emc.expiring, b:emc.expired}), 'valid') +
+      kpi('', cbhq.published, T('k_pub'), T('k_pub_sub'), 'published') +
       kpi(attClass, attention, T('k_att'),
-          T('k_att_sub') + (eolCount ? T('k_att_eol', {n:eolCount}) : '') + (eolFirst ? T('k_att_eolfirst', {n:eolFirst}) : ''));
+          T('k_att_sub') + (eolCount ? T('k_att_eol', {n:eolCount}) : '') + (eolFirst ? T('k_att_eolfirst', {n:eolFirst}) : ''), 'attention');
 
     document.getElementById('metaCount').textContent =
       single ? T('meta_line', {n:rows.length}) : T('meta_all', {n:rows.length});
     return {emc:emc, cbhq:cbhq};
   }
-  function kpi(cls, num, lbl, sub){
-    return '<div class="kpi '+cls+'"><div class="num">'+num+'</div><div class="lbl">'+lbl+'</div><div class="sub">'+sub+'</div></div>';
+  function kpi(cls, num, lbl, sub, drill){
+    return '<div class="kpi '+cls+'"'+(drill?' data-drill="'+drill+'" tabindex="0" role="button"':'')+'><div class="num">'+num+'</div><div class="lbl">'+lbl+'</div><div class="sub">'+sub+'</div></div>';
   }
 
   // ---- biểu đồ nhỏ tách theo dòng sản phẩm (kiểu 5) --------------------------
@@ -719,22 +731,22 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
       var b  = byL[L];
       var mx = Math.max(b.valid, b.expiring, b.expired, b.unknown) || 1;
       var mini = STATUS_META.map(function(s){
-        return '<div class="mrow" title="'+L+' — '+T(s.lab)+': '+b[s.k]+' '+unit+'">'+
+        return '<div class="mrow" data-drill="'+s.k+'" data-line="'+L+'" tabindex="0" role="button" title="'+L+' — '+T(s.lab)+': '+b[s.k]+' '+unit+'">'+
                  '<div class="mtrack"><div class="mfill" style="width:'+
                    (b[s.k]/mx*100).toFixed(1)+'%;background:'+s.c+'"></div></div>'+
                  '<span class="mn">'+b[s.k]+'</span>'+
                '</div>';
       }).join('');
       return '<div class="cell">'+
-               '<div class="hd"><b>'+L+'</b><s>'+b.tot+'</s></div>'+
+               '<div class="hd" data-drill="all" data-line="'+L+'" tabindex="0" role="button"><b>'+L+'</b><s>'+b.tot+'</s></div>'+
                '<div class="mini">'+mini+'</div>'+
-               '<div class="eolnote">'+T('eol_lbl')+(b.eol ? T('eol_n', {n:b.eol}) : T('eol_none'))+'</div>'+
+               '<div class="eolnote"'+(b.eol?' data-drill="eol" data-line="'+L+'" tabindex="0" role="button"':'')+'>'+T('eol_lbl')+(b.eol ? T('eol_n', {n:b.eol}) : T('eol_none'))+'</div>'+
              '</div>';
     }).join('');
 
     var total = STATUS_META.reduce(function(a,s){ return a + (emc[s.k]||0); }, 0);
     document.getElementById('emclabs').innerHTML = STATUS_META.map(function(s){
-      return '<span><i style="background:'+s.c+'"></i><b>'+T(s.lab)+
+      return '<span data-drill="'+s.k+'" tabindex="0" role="button"><i style="background:'+s.c+'"></i><b>'+T(s.lab)+
              (s.sub ? ' ('+T(s.sub)+')' : '')+'</b> <s>'+(emc[s.k]||0)+'</s></span>';
     }).join('');
 
@@ -768,7 +780,7 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
 
     document.getElementById('actions').innerHTML = items.length
       ? items.map(function(i){
-          return '<div class="action-item"><span class="who">'+i.who+'</span><span class="desc">'+i.desc+
+          return '<div class="action-item" data-q="'+i.who+'" tabindex="0" role="button"><span class="who">'+i.who+'</span><span class="desc">'+i.desc+
                  '</span><span class="badge '+i.badge+'">'+i.txt+'</span></div>';
         }).join('')
       : '<div class="action-empty">'+T('a_empty')+'</div>';
@@ -777,7 +789,9 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
   // ---- table ---------------------------------------------------------------
   function matchesFilter(r){
     if(activeFilter==='all') return true;
-    if(activeFilter==='valid'||activeFilter==='expiring'||activeFilter==='expired') return r.emc_status===activeFilter;
+    if(activeFilter==='valid'||activeFilter==='expiring'||activeFilter==='expired'||activeFilter==='unknown') return r.emc_status===activeFilter;
+    if(activeFilter==='eol') return !!r.eol;
+    if(activeFilter==='attention') return !r.eol && (r.emc_status==='expiring' || r.emc_status==='expired' || r.cbhq_status==='signed' || r.cbhq_status==='not_filed');
     return r.cbhq_status===activeFilter;
   }
   function matchesQuery(r,q){
@@ -795,6 +809,8 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
   function renderTable(rows){
     var q = qInput.value.trim();
     var list = rows.filter(function(r){ return matchesFilter(r) && matchesQuery(r,q); });
+    var tc = document.getElementById('tcount');
+    if(tc) tc.textContent = I18N.lang==='en' ? '· '+list.length+' rows' : '· '+list.length+' dòng';
 
     // Sắp xếp mặc định: còn hiệu lực -> sắp hết hạn -> đã hết hạn (xuống cuối).
     var EMC_RANK = { valid:0, expiring:1, unknown:2, expired:3 };
@@ -867,6 +883,31 @@ html[data-ui-lang="en"] .l-vi{display:none!important}
   });
 
   qInput.addEventListener('input', function(){ renderTable(byLine()); });
+
+  // Bấm vào số liệu -> lọc bảng chi tiết và cuộn tới
+  function setLine(L){
+    if(!L || L===activeLine) return;
+    activeLine = L;
+    document.querySelectorAll('.line-pill[data-line]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-line')===L ? 'true' : 'false'); });
+  }
+  function showTable(){ var t = document.querySelector('.table-card'); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  function drill(f, L){
+    setLine(L);
+    activeFilter = f; qInput.value = '';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter')===f ? 'true' : 'false'); });
+    renderAll(); showTable();
+  }
+  function onAct(e){
+    if(e.type==='keydown' && e.key!=='Enter' && e.key!==' ') return;
+    var d = e.target.closest('[data-drill]');
+    if(d){ e.preventDefault(); drill(d.getAttribute('data-drill'), d.getAttribute('data-line')); return; }
+    var a = e.target.closest('.action-item[data-q]');
+    if(a){ e.preventDefault(); activeFilter='all';
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter')==='all' ? 'true' : 'false'); });
+      qInput.value = a.getAttribute('data-q'); renderTable(byLine()); showTable(); }
+  }
+  document.addEventListener('click', onAct);
+  document.addEventListener('keydown', onAct);
 
   var ths = Array.prototype.slice.call(document.querySelectorAll('#tbl thead th'));
   ths.forEach(function(th){
